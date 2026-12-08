@@ -3,3 +3,4 @@ function sumTotal(price, tax) {
 }
 
 sumTotal(1000, 250);
+sumTotal(10, 2);
