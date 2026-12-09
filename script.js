@@ -6,7 +6,7 @@ function multiplyTotal(price, tax) {
   return price * tax;
 }
 
-console.log(sumTotal(1000, 250)); // 1250
+console.log(sumTotal(1000, 250)); // 5250
 console.log(sumTotal(10, 2)); // 12
 
 console.log(multiplyTotal(10, 5)); // 50
