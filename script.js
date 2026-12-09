@@ -1,13 +1,14 @@
 function sumTotal(price, tax) {
-  console.log(price + tax);
+  return price + tax;
 }
-
-sumTotal(1000, 250);
-sumTotal(10, 2);
 
 function multiplyTotal(price, tax) {
-  console.log(price * tax);
+  return price * tax;
 }
 
-multiplyTotal(10, 10);
-multiplyTotal(100, 3);
+console.log(sumTotal(1000, 250)); // 1250
+console.log(sumTotal(10, 2)); // 12
+
+console.log(multiplyTotal(10, 5)); // 50
+console.log(multiplyTotal(100, 3)); // 300
+console.log(multiplyTotal(10, 10)); // 100
