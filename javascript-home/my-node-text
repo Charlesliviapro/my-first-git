@@ -1,0 +1,91 @@
+MY GIT & FOLDERS LEARNING - Kelvin
+
+1. WHAT IS A PARENT AND CHILD FOLDER?
+Parent Folder = The Big House
+my-first-git = Parent
+
+Child Folders = Rooms Inside The House
+- shop = Child
+- javascript-home = Child
+
+my-first-git (PARENT)
+  shop (CHILD)
+  javascript-home (CHILD)
+
+Rule: Small letters only! No spaces! Use - if you need a space.
+Good: shop, javascript-home, js-level-up
+Bad: Shop, My Folder
+
+2. HOW TO CREATE A FOLDER
+Way 1 - With Mouse (VS Code):
+1. Click on my-first-git at the top (the parent)
+2. Right-click on empty space
+3. Click New Folder
+4. Type name, press Enter
+
+Way 2 - With Terminal (Faster!):
+mkdir shop
+mkdir javascript-home
+mkdir = Make Directory = Make Folder
+
+My Mistake To Remember: If I create a folder while I am inside shop, it will go INSIDE shop. I must click on my-first-git first to go back out!
+
+3. HOW TO MOVE A FILE INTO A FOLDER
+Command:
+move [file name] [folder name]\[file name]
+
+Examples I Did:
+move checkout.js shop\checkout.js
+move script.js javascript-home\script.js
+
+Result Message: 1 file(s) moved. = SUCCESS!
+
+4. HOW TO RUN CODE FROM INSIDE A FOLDER
+I don't need to go inside the folder. I can run it from the parent!
+
+node shop/checkout.js
+node javascript-home/script.js
+
+What I Got:
+- node shop/checkout.js gave me: 4000
+- node javascript-home/script.js gave me: 1250, 12, 50, 300, 100
+
+5. HOW TO CHECK GIT STATUS
+git status
+
+If it says: nothing to commit, working tree clean
+That means: Everything is saved and pushed. Nothing new.
+
+If it says: Files are red / untracked
+That means: I need to add and commit!
+
+6. HOW TO PUSH TO 【entity-GITHUB¦canonical_name=GITHUB】 - THE 3 MAGIC COMMANDS
+I must ALWAYS do these 3 in order:
+
+Step 1 - Add:
+git add .
+Means: Git, take ALL my changes!
+
+Step 2 - Commit:
+git commit -m "moved checkout into shop folder"
+git commit -m "moved script.js into javascript-home"
+Means: Save it with a message explaining what I did!
+
+Step 3 - Push:
+git push origin main
+Means: Send it to 【entity-GitHub¦canonical_name=GITHUB】!
+
+Success Message To Look For:
+rename checkout.js => shop/checkout.js (100%)
+rename script.js => javascript-home/script.js (100%)
+main -> main
+
+7. MY FINAL PROJECT STRUCTURE
+my-first-git
+  shop
+    - checkout.js
+    - hello.txt
+    - index.html
+  javascript-home
+    - script.js
+    - my-notes.txt
