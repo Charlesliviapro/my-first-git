@@ -1,2 +1,3 @@
-Charles 
-Charles is learning Git 
+Charles is learning Git as part of his full-stack web development journey. He is developing the skills needed to track changes in source code, manage different versions of a project, create branches, collaborate with other developers, and publish his projects on GitHub.
+
+Main changes: I expanded the original sentence by explaining what Charles is learning Git for and connected it to practical skills such as version control, collaboration, and publishing projects.
