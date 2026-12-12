@@ -13,7 +13,7 @@ Single source of truth for Kelvin's full-stack learning. Read this first wheneve
 `[x]` completed and understood, `[~]` taught, awaiting or needs more practice, `[ ]` not started
 
 ## Current position
-**CURRENT:** Lesson 1 - `array.reduce()` - exercise submitted: NO (waiting on the user's answers to practice A, B, C)
+**CURRENT:** Lesson 1 - `array.reduce()` - Practice A (scores total) + trace question assigned; waiting on answers
 
 ## Curriculum (beginner to professional)
 
@@ -55,11 +55,13 @@ Single source of truth for Kelvin's full-stack learning. Read this first wheneve
 
 ### Lesson 1 - array.reduce() (2026-12-12)
 - Domain: banking balance; LIVIAPRO cart total shown as the applied example
-- Status: taught, exercise not yet submitted
+- Status: taught; submission 1 was the example code itself, not the practice, so understanding not yet verified
 - Practice assigned: (A) total points, (B) highest score with Math.max, (C) build an object of player -> points
-- Mistakes: none recorded yet
-- Strengths: none recorded yet
-- Weaknesses / needs more practice: none recorded yet
+- Submission 1 (2026-12-12): pasted the lesson example with output 1350 (correct). This shows the code runs, not that the user can write or trace reduce independently. Practice A/B/C not attempted.
+- Mistakes: none yet; the user may have taken the example as the exercise (my lesson should have labeled the practice more clearly)
+- Strengths: can run code and read the output
+- Weaknesses / needs more practice: unverified - writing reduce from scratch, tracing runningTotal
+- Follow-up assigned: Practice A (total points) as a smaller step, plus a trace question
 
 ## Overall notes
 - Strengths: completed map and filter exercises on products, todos and people; comfortable with arrow functions and method chaining (from the level 3 files).
