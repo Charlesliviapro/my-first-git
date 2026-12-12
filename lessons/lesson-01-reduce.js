@@ -11,3 +11,4 @@ const balance = transactions.reduce((runningTotal, transaction) => {
 }, 0);
 
 console.log(balance);
+

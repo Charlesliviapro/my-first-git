@@ -13,15 +13,15 @@ Single source of truth for Kelvin's full-stack learning. Read this first wheneve
 `[x]` completed and understood, `[~]` taught, awaiting or needs more practice, `[ ]` not started
 
 ## Current position
-**CURRENT:** Lesson 1 - `array.reduce()` - Practice A (scores total) + trace question assigned; waiting on answers
+**CURRENT:** Lesson 2 - find, some, every, includes - taught; waiting on exercise answers (Lesson 1 completed 2026-12-12)
 
 ## Curriculum (beginner to professional)
 
 ### Stage 1 - JavaScript arrays and data
 - [x] array.map() levels 1-3 (done before tracking; files in `array.map()javascript/`)
 - [x] array.filter() and map+filter chaining (done before tracking)
-- [~] Lesson 1: array.reduce() (banking) - `lessons/lesson-01-reduce.js`
-- [ ] Lesson 2: find, some, every, includes (library/books)
+- [x] Lesson 1: array.reduce() (banking) - `lessons/lesson-01-reduce.js`
+- [~] Lesson 2: find, some, every, includes (library/books) - `lessons/lesson-02-find-some-every-includes.js`
 - [ ] Lesson 3: sort and slice (sports leaderboard)
 - [ ] Lesson 4: objects, destructuring, spread (hospital appointments)
 
@@ -62,6 +62,15 @@ Single source of truth for Kelvin's full-stack learning. Read this first wheneve
 - Strengths: can run code and read the output
 - Weaknesses / needs more practice: unverified - writing reduce from scratch, tracing runningTotal
 - Follow-up assigned: Practice A (total points) as a smaller step, plus a trace question
+- Submission 2 (2026-12-12): COMPLETED. Trace with start value 100 fully correct (final 1450). Wrote scores total from scratch: `scores.reduce((acc, score) => acc + score.points, 0)` = 39, using the short implicit-return arrow form. Explained the 0 as "where the counting begins" (correct, the starting/initial value).
+- Mistakes: in the trace table, the transaction.amount column held expressions like "100 + 2000" instead of just the amount (2000). Values were right; column meaning was blurred.
+- Strengths: accurate tracing, wrote reduce independently, picked shorter arrow form on their own
+- Needs more practice: Practice B (Math.max) and C (build an object) were skipped; optional stretch. Revisit reduce-to-object when teaching grouping later.
+
+### Lesson 2 - find, some, every, includes (2026-12-12)
+- Domain: books and libraries
+- Status: taught, awaiting exercise answers
+- Mistakes / strengths / weaknesses: none recorded yet
 
 ## Overall notes
 - Strengths: completed map and filter exercises on products, todos and people; comfortable with arrow functions and method chaining (from the level 3 files).
