@@ -13,7 +13,7 @@ Single source of truth for Kelvin's full-stack learning. Read this first wheneve
 `[x]` completed and understood, `[~]` taught, awaiting or needs more practice, `[ ]` not started
 
 ## Current position
-**CURRENT:** Lesson 2 - find, some, every, includes - taught; waiting on exercise answers (Lesson 1 completed 2026-12-12)
+**CURRENT:** Lesson 3 - sort and slice - taught; waiting on exercise answers (Lessons 1-2 completed)
 
 ## Curriculum (beginner to professional)
 
@@ -21,8 +21,8 @@ Single source of truth for Kelvin's full-stack learning. Read this first wheneve
 - [x] array.map() levels 1-3 (done before tracking; files in `array.map()javascript/`)
 - [x] array.filter() and map+filter chaining (done before tracking)
 - [x] Lesson 1: array.reduce() (banking) - `lessons/lesson-01-reduce.js`
-- [~] Lesson 2: find, some, every, includes (library/books) - `lessons/lesson-02-find-some-every-includes.js`
-- [ ] Lesson 3: sort and slice (sports leaderboard)
+- [x] Lesson 2: find, some, every, includes (library/books) - `lessons/lesson-02-find-some-every-includes.js`
+- [~] Lesson 3: sort and slice (sports leaderboard) - `lessons/lesson-03-sort-slice.js`
 - [ ] Lesson 4: objects, destructuring, spread (hospital appointments)
 
 ### Stage 2 - Functions and logic
@@ -69,10 +69,18 @@ Single source of truth for Kelvin's full-stack learning. Read this first wheneve
 
 ### Lesson 2 - find, some, every, includes (2026-12-12)
 - Domain: books and libraries
-- Status: taught, awaiting exercise answers
-- Mistakes / strengths / weaknesses: none recorded yet
+- Status: COMPLETED 2026-12-14
+- Submission: A-D all correct on first try (find, some, every, undefined guard with `=== undefined`). Wrote expected result as a comment before each, as asked.
+- Mistakes: none in code. Conceptual gap: said find and filter differ "when more than one item matches". True but incomplete - they also differ in return type even with ONE match (find gives the object, filter gives an array containing it) and with NO match (find gives undefined, filter gives []).
+- Strengths: uses === correctly, predicts output before running, guards against undefined
+- Needs more practice: return types of find vs filter; revisit when using results in later lessons
 
 ## Overall notes
 - Strengths: completed map and filter exercises on products, todos and people; comfortable with arrow functions and method chaining (from the level 3 files).
 - Weaknesses: none identified yet.
 - Needs extra practice: to be filled in as exercises are reviewed.
+
+### Lesson 3 - sort and slice (2026-12-14)
+- Domain: sports leaderboard
+- Status: taught, awaiting exercise answers
+- Mistakes / strengths / weaknesses: none recorded yet
