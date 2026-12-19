@@ -1,0 +1,585 @@
+JavaScript Array Methods: The Four
+Lego Bricks
+An extremely detailed beginner-friendly guide to spread syntax,
+sort(), slice(), and map()
+JavaScript Learning Notes for Charles Velly Nwankwo
+Introduction: What are we building?
+Imagine five pieces of paper in your left hand:
+Original index Player Points
+0 Ana
+42
+1 Ben
+75
+2 Cleo
+60
+3 Dan
+9
+4 Eve
+100
+Our competition website needs to (1) keep the original order,
+(2) rank players from highest to lowest score, (3) select only
+the top three, and (4) display their names only.
+The desired output is:
+["Eve", "Ben", "Cleo"]
+We will learn four Lego bricks separately before connecting them:
+1. 
+2. 
+3. 
+4. 
+[...players]: make a new array before sorting.
+.sort((a, b) => b.points - a.points): put higher scores first.
+.slice(0, 3): keep the first three elements.
+.map((player) => player.name): transform player objects into
+names.
+1
+Part 1. Understand the original data
+const players = [
+{ name: "Ana", points: 42 },
+{ name: "Ben", points: 75 },
+{ name: "Cleo", points: 60 },
+{ name: "Dan", points: 9 },
+{ name: "Eve", points: 100 }
+];
+1.1 const players
+• 
+• 
+• 
+• 
+const declares a variable that cannot be reassigned to
+another value.
+players is the name we chose for the variable.
+The variable refers to an array of player objects.
+const does not freeze the array or the objects inside it.
+const names = ["Ana", "Ben"];
+names.push("Eve"); // Allowed: mutates the array
+console.log(names); // ["Ana", "Ben", "Eve"]
+// names = ["Dan"]; // Error: reassignment of const
+1.2 Square brackets []: arrays and indexes
+An array stores values in an ordered sequence. Indexes begin at 0,
+not 1.
+const fruits = ["Apple", "Banana", "Orange"];
+console.log(fruits[0]); // Apple
+console.log(fruits[1]); // Banana
+console.log(fruits[2]); // Orange
+Index Fruit
+0 Apple
+1 Banana
+2 Orange
+1.3 Curly braces {}: objects and properties
+Each player is an object containing two properties:
+2
+const player = { name: "Ana", points: 42 };
+console.log(player.name);
+// Ana
+console.log(player.points); // 42
+• 
+• 
+• 
+• 
+• 
+• 
+{} creates an object literal.
+name and points are property names (keys).
+: separates a property name from its value.
+"Ana" is a string; 42 is a number.
+, separates properties.
+player.name means: retrieve the name property from the object
+referenced by player.
+Part 2. Brick 1: [...players] - the
+photocopy machine
+2.1 The paper analogy
+You are holding the original five player papers. Your manager asks
+you to rearrange them by score without disturbing the original
+pile. You first make a copy. The left-hand pile stays in registration
+order; you sort the right-hand pile.
+const copiedPlayers = [...players];
+Break it into symbols:
+• 
+• 
+• 
+• 
+[ begins a new array literal.
+... is spread syntax. Here it expands the elements of players
+into the new array.
+players is the original array whose elements are used.
+] closes the new array literal.
+In plain English: Create a new array and put the original
+array’s elements into it.
+3
+2.2 Why const ranked = players is not a copy
+const players = ["Ana", "Ben", "Cleo"];
+const ranked = players;
+ranked.reverse();
+console.log(players); // ["Cleo", "Ben", "Ana"]
+console.log(ranked); // ["Cleo", "Ben", "Ana"]
+Both variables refer to the same array object. Reversing through
+either variable changes that one shared array.
+Now compare:
+const players = ["Ana", "Ben", "Cleo"];
+const ranked = [...players];
+ranked.reverse();
+console.log(players); // ["Ana", "Ben", "Cleo"]
+console.log(ranked); // ["Cleo", "Ben", "Ana"]
+The new array can be rearranged without rearranging the original.
+2.3 Important warning: this is a shallow copy
+Spread syntax creates a new outer array, but does not deeply
+copy object elements.
+const players = [
+{ name: "Ana", points: 42 },
+{ name: "Ben", points: 75 }
+];
+const copiedPlayers = [...players];
+copiedPlayers[0].points = 99;
+console.log(players[0].points); // 99
+Why? Both arrays still refer to the same Ana object. Rearranging
+the copy is safe for the original array’s order, but editing a shared
+player’s properties affects the object visible through both arrays.
+Remember: a shallow copy protects the outer array’s structure,
+not the nested objects. For our leaderboard, that is enough because
+we only rearrange the array.
+4
+Part 3. Brick 2: .sort((a, b) => b.points - 
+a.points)
+3.1 What is sort()?
+sort() rearranges the elements of the array on which it is called. It 
+mutates that array and returns the same array reference.
+const fruits = ["Orange", "Apple", "Banana"];
+fruits.sort();
+console.log(fruits); // ["Apple", "Banana", "Orange"]
+Danger with numbers: without a comparison function, sort()
+generally compares values as strings.
+const numbers = [100, 9, 42, 75];
+numbers.sort();
+console.log(numbers); // [100, 42, 75, 9]
+That is not numeric ascending order! Supply a numeric comparison
+function.
+3.2 Break down the callback
+(a, b) => b.points- a.points
+• 
+• 
+• 
+• 
+• 
+• 
+(a, b) declares two parameters for two elements being
+compared.
+=> is the arrow function operator.
+b.points retrieves the score of the second player.- subtracts one score from another.
+a.points retrieves the score of the first player.
+The expression is automatically returned because this arrow
+function has a concise expression body.
+You can write the same function with an explicit return:
+(a, b) => {
+return b.points- a.points;
+}
+5
+3.3 The three comparator rules
+Result of comparison
+Sorting instruction
+Negative
+Put a before b
+Positive
+Put b before a
+Zero
+Equal sorting priority; stable sort preserves
+their previous relative order
+Example A: positive. Suppose a is Ana (42) and b is Ben (75).
+b.points- a.points
+75- 42 // 33
+33 is positive, so Ben (b) belongs before Ana (a).
+Example B: negative. Suppose a is Eve (100) and b is Cleo (60).
+60- 100 // -40-40 is negative, so Eve (a) belongs before Cleo (b).
+Example C: zero. Suppose two players both scored 75.
+75- 75 // 0
+Their scores are equal. JavaScript’s stable sort retains their existing
+relative order.
+Precision note: these are examples of comparisons, not a promise
+about which exact pairs JavaScript will compare or in what
+sequence. The sorting engine chooses the comparison sequence.
+3.4 Ascending versus descending
+// Smallest score first (ascending)
+players.sort((a, b) => a.points- b.points);
+// Biggest score first (descending)
+players.sort((a, b) => b.points- a.points);
+Direction
+Ascending
+Descending
+Expression
+a.points - b.points
+b.points - a.points
+Player order
+Dan 9, Ana 42, Cleo 60, Ben
+75, Eve 100
+Eve 100, Ben 75, Cleo 60,
+Ana 42, Dan 9
+6
+Memory trick: a - b means smaller first; b - a means bigger
+first for numeric values.
+3.5 Sort a copy, not the original
+const ranked = [...players].sort((a, b) => b.points- a.points);
+Execution order:
+1. 
+2. 
+3. 
+4. 
+5. 
+Read the original players array.
+Evaluate [...players] to create a new outer array.
+Call .sort(...) on that new array.
+The comparison callback guides descending numerical ordering.
+Assign the sorted array to ranked.
+Result:
+[
+]
+{ name: "Eve", points: 100 },
+{ name: "Ben", points: 75 },
+{ name: "Cleo", points: 60 },
+{ name: "Ana", points: 42 },
+{ name: "Dan", points: 9 }
+The original array remains in its original order because sort() ran
+on the copy.
+Part 4. Brick 3: .slice(0, 3) - keep the
+top three
+4.1 Why slice?
+After sorting, the ranked list is:
+Index Player Points
+0 Eve
+100
+1 Ben
+75
+2 Cleo
+60
+3 Ana
+42
+4 Dan
+9
+7
+Only three medals exist: Gold, Silver, Bronze. We want indexes 0, 1,
+and 2.
+const topThree = ranked.slice(0, 3);
+4.2 Understand the two arguments
+slice(start, end) takes a starting index and an exclusive ending
+index.
+• 
+• 
+0: start at index 0 and include it.
+3: stop before index 3; do not include it.
+Therefore slice(0, 3) selects indexes 0, 1, and 2.
+const numbers = [10, 20, 30, 40, 50];
+console.log(numbers.slice(0, 3)); // [10, 20, 30]
+console.log(numbers.slice(1, 4)); // [20, 30, 40]
+console.log(numbers.slice(2, 5)); // [30, 40, 50]
+console.log(numbers.slice(0, 2)); // [10, 20]
+console.log(numbers.slice(2));
+// [30, 40, 50]
+If the ending index is omitted, selection continues to the end.
+4.3 Does slice() change the original?
+No. slice() creates a new array containing the selected elements. It
+is also a shallow copy.
+const numbers = [10, 20, 30, 40, 50];
+const selected = numbers.slice(0, 3);
+console.log(numbers); // [10, 20, 30, 40, 50]
+console.log(selected); // [10, 20, 30]
+For our leaderboard:
+const topThree = ranked.slice(0, 3);
+console.log(topThree);
+// Eve (100), Ben (75), Cleo (60) as three player objects
+8
+Part 5. Brick 4: .map((player) => 
+player.name)
+5.1 What is map()?
+map() visits each element and uses a callback to calculate a value
+for a new array. It does not modify the original array by itself.
+const numbers = [1, 2, 3];
+const doubled = numbers.map((number) => number * 2);
+console.log(doubled); // [2, 4, 6]
+console.log(numbers); // [1, 2, 3]
+Original Calculation New value
+1 1 * 2
+2 2 * 2
+3 3 * 2
+2
+4
+6
+5.2 Break down the callback
+(player) => player.name
+• 
+• 
+• 
+• 
+(player) is a parameter that receives the current array element.
+=> creates an arrow function.
+player.name retrieves the name property of the current object.
+The concise arrow function implicitly returns that name.
+5.3 Trace each iteration
+Our topThree array contains Eve, Ben, and Cleo as player objects.
+const names = topThree.map((player) => player.name);
+Iteration player is
+player.name returns New array so far
+1 Eve object "Eve"
+2 Ben object "Ben"
+3 Cleo object "Cleo"
+Final output:
+["Eve"]
+["Eve", "Ben"]
+["Eve", "Ben", "Cleo"]
+9
+["Eve", "Ben", "Cleo"]
+map() is not inherently a “name extractor.” The callback decides
+what the new values are:
+topThree.map((player) => player.name);
+topThree.map((player) => player.points);
+// ["Eve", "Ben", "Cleo"]
+// [100, 75, 60]
+topThree.map((player) => player.name.toUpperCase());
+// ["EVE", "BEN", "CLEO"]
+5.4 Implicit versus explicit return
+Both versions are correct:
+// Implicit return: concise body
+const names1 = topThree.map((player) => player.name);
+// Explicit return: block body
+const names2 = topThree.map((player) => {
+return player.name;
+});
+This version is a common mistake:
+const names = topThree.map((player) => {
+player.name; // No return statement!
+});
+console.log(names); // [undefined, undefined, undefined]
+Rule: if you use {} for the arrow function’s block body, write return
+when you need to return a value.
+10
+Part 6. Combine all four bricks: full
+program
+The original players array is still in this order: Ana, Ben, Cleo, Dan,
+Eve.
+Part 7. Method chaining: one expression
+The same logic can be written compactly:
+This is method chaining: use the result of one operation as the
+input to the next.
+Stage Operation Value produced
+1 [...players] New array with five player objects
+// STEP 1: Original data
+const players = [
+  { name: "Ana", points: 42 },
+  { name: "Ben", points: 75 },
+  { name: "Cleo", points: 60 },
+  { name: "Dan", points: 9 },
+  { name: "Eve", points: 100 }
+];
+// STEP 2: Copy
+const copiedPlayers = [...players];
+// STEP 3: Sort the copy from highest to lowest
+const ranked = copiedPlayers.sort((a, b) => {
+return b.points- a.points;
+});
+// STEP 4: Keep three winners
+const topThree = ranked.slice(0, 3);
+// STEP 5: Extract names
+const winnerNames = topThree.map((player) => {
+return player.name;
+});
+// STEP 6: Display winners
+console.log(winnerNames); // ["Eve", "Ben", "Cleo"]
+// STEP 7: Verify original order was preserved
+console.log(players);
+const winnerNames = [...players]
+.sort((a, b) => b.points- a.points)
+.slice(0, 3)
+.map((player) => player.name);
+console.log(winnerNames); // ["Eve", "Ben", "Cleo"]
+11
+Stage Operation
+2 .sort(...)
+Value produced
+That copied array, sorted by points descending
+3 .slice(0, 3)
+New array with three player objects
+4 .map(...)
+New array with three name strings
+5 const winnerNames = Stores final names array
+The chain executes synchronously here: JavaScript finishes
+evaluating it before executing the following statement. sort() may
+invoke the callback many times; map() invokes its callback for each
+present element of this ordinary dense array.
+Part 8. Common beginner mistakes
+Mistake 1: sorting the original
+// Changes the original array's order
+const ranked = players.sort((a, b) => b.points- a.points);
+// Preserves the original array's order
+const safeRanked = [...players].sort((a, b) => b.points- a.points);
+Mistake 2: reversing the subtraction
+// Smallest first - wrong for a top-scores leaderboard
+.sort((a, b) => a.points- b.points)
+// Biggest first - correct for top scores
+.sort((a, b) => b.points- a.points)
+Mistake 3: including the ending index of slice()
+slice(0, 3) includes indexes 0, 1, 2; not index 3.
+Mistake 4: forgetting return in a block-body callback
+// Wrong for extracting names
+.map((player) => { player.name; })
+// Correct
+.map((player) => { return player.name; })
+// Also correct
+.map((player) => player.name)
+12
+Mistake 5: confusing map() and filter()
+const numbers = [1, 2, 3, 4, 5];
+console.log(numbers.map((n) => n * 2));
+// [2, 4, 6, 8, 10]
+console.log(numbers.filter((n) => n % 2 === 0));
+// [2, 4]
+• 
+• 
+• 
+• 
+map() transforms elements into returned values.
+filter() keeps elements for which the callback is truthy.
+slice() selects by position.
+sort() rearranges elements.
+Part 9. Real-world e-commerce example
+Imagine an online shop with these products:
+const products = [
+{ name: "Laptop", price: 900 },
+{ name: "Mouse", price: 25 },
+{ name: "Keyboard", price: 70 },
+{ name: "Monitor", price: 300 },
+{ name: "Headphones", price: 120 }
+];
+const expensiveProducts = [...products]
+.sort((a, b) => b.price- a.price)
+.slice(0, 3)
+.map((product) => product.name);
+console.log(expensiveProducts);
+// ["Laptop", "Monitor", "Headphones"]
+The algorithm is the same. Only the property points became price,
+and the callback parameter player became product. This pattern
+also works for student results, sports rankings, performance
+dashboards, and product comparisons.
+Part 10. Quick reference
+Feature
+Purpose
+Mutates the array it
+operates on?
+[...array]
+Make a shallow array
+copy
+No
+Return
+New array
+.sort(compareFn)
+Order elements
+Yes
+Same sorted
+array
+13
+Feature
+.slice(start, 
+end)
+Purpose
+Select a range
+Mutates the array it
+operates on?
+No
+Return
+.map(callback)
+Transform elements
+No
+New shallow
+array
+New array
+Key points:
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+Spread syntax creates a shallow copy, not a deep clone.
+sort() changes its receiving array, so sort a copy if original order
+matters.
+slice() includes the start and excludes the end.
+map() fills a new array with callback return values.
+The comparison function’s sign controls ordering.
+Arrow functions with concise expression bodies return implicitly.
+Block-bodied arrow functions require an explicit return to return
+a value.
+Part 11. Practice exercises
+Exercise 1: Spread syntax
+const colors = ["Red", "Blue", "Green"];
+const copiedColors = [...colors];
+copiedColors.push("Yellow");
+console.log(colors);
+console.log(copiedColors);
+Question: Why does the original array not contain "Yellow"?
+Exercise 2: Sorting
+const scores = [45, 10, 90, 30];
+const sortedScores = [...scores].sort((a, b) => b - a);
+console.log(sortedScores);
+Question: What is printed?
+14
+Exercise 3: Slicing
+const cities = ["Berlin", "Munich", "Hamburg", "Cologne", "Frankfurt"];
+const selectedCities = cities.slice(1, 4);
+console.log(selectedCities);
+Question: Which three cities appear?
+Exercise 4: Mapping
+const students = [
+{ name: "John", age: 20 },
+{ name: "Mary", age: 22 },
+{ name: "Peter", age: 19 }
+];
+const ages = students.map((student) => student.age);
+console.log(ages);
+Question: What does the new array contain?
+Exercise 5: Combine the four bricks
+const students = [
+{ name: "John", score: 55 },
+{ name: "Mary", score: 95 },
+{ name: "Peter", score: 70 },
+{ name: "Grace", score: 88 },
+{ name: "David", score: 40 }
+];
+Task: Copy the array, sort highest first, select the top two, extract
+their names, and print the result.
+Expected output:
+["Mary", "Grace"]
+Part 12. Final summary: the four Lego
+bricks
+Brick 1: [...players] - Make a separate outer array so rearranging
+it does not rearrange the original.
+15
+Brick 2: .sort((a, b) => b.points - a.points) - Compare scores and
+place larger numbers first.
+Brick 3: .slice(0, 3) - Keep indexes 0, 1, and 2; stop before index
+3.
+Brick 4: .map((player) => player.name) - Visit each winner and
+collect only the name.
+Final complete solution
+const players = [
+{ name: "Ana", points: 42 },
+{ name: "Ben", points: 75 },
+{ name: "Cleo", points: 60 },
+{ name: "Dan", points: 9 },
+{ name: "Eve", points: 100 }
+];
+const winnerNames = [...players]
+.sort((a, b) => b.points- a.points)
+.slice(0, 3)
+.map((player) => player.name);
+console.log(winnerNames); // ["Eve", "Ben", "Cleo"]
+The broader pattern is a data-processing pipeline:
+1. 
+2. 
+3. 
+4. 
+Preserve the source data.
+Arrange the data.
+Select the records you need.
+Transform them into the required output.
+This is useful in frontend JavaScript, Node.js, and full-stack web
+development.
+Suggested GitHub path: JavaScript/Array-Methods/javascript
+array-methods-explained.md
+16
